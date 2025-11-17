@@ -17,38 +17,32 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        // Handle Model Not Found (404) - REGISTRAR PRIMERO
-        $exceptions->render(function (Throwable $e, $request) {
-            if ($e instanceof ModelNotFoundException) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Resource not found'
-                ], 404);
-            }
-            return null; // Dejar que Laravel maneje otros casos
+
+        // 404 - Model Not Found
+        $exceptions->renderable(function (ModelNotFoundException $e, $request) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Resource not found'
+            ], 404);
         });
 
-        // Handle Validation Exceptions (422)
-        $exceptions->render(function (Throwable $e, $request) {
-            if ($e instanceof ValidationException) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Validation failed',
-                    'errors' => $e->errors(),
-                ], 422);
-            }
-            return null;
+        // 422 - Validation Error
+        $exceptions->renderable(function (ValidationException $e, $request) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
         });
 
-        // Handle Other Exceptions (500)
-        $exceptions->render(function (Throwable $e, $request) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Internal server error',
-                    'error' => app('env') === 'local' ? $e->getMessage() : 'An error occurred',
-                ], 500);
-            }
-            return null;
+        // 500 - Internal Server Error (catch-all)
+        $exceptions->renderable(function (Throwable $e, $request) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error',
+                'error' => app()->environment('local') ? $e->getMessage() : 'An error occurred'
+            ], 500);
         });
-    })->create();
+
+    })
+    ->create();
