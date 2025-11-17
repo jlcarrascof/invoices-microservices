@@ -22,7 +22,7 @@ class UpdateInvoiceRequest extends FormRequest
         $invoiceId = $this->route('invoice');
 
         return [
-            'invoice_number' => "required|string|unique:invoices,invoice_number,{$invoiceId}|regex:/^INV-\d{4}-\d{6}$/",
+            'invoice_number' => ['required', 'string', Rule::unique('invoices', 'invoice_number')->ignore($invoiceId)->whereNull('deleted_at'), 'regex:/^INV-\d{4}-\d{6}$/'],
             'issue_date' => 'required|date|date_format:Y-m-d',
             'due_date' => 'nullable|date|date_format:Y-m-d|after_or_equal:issue_date',
             'tax_rate' => 'required|numeric|min:0|max:100',
