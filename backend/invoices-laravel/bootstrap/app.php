@@ -35,16 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
             ], 422);
         });
 
-        // 500 - Internal Server Error (catch-all)
-        $exceptions->renderable(function (Throwable $e, $request) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Internal server error',
-                'error' => app()->environment('local') ? $e->getMessage() : 'An error occurred'
-            ], 500);
-        });
+        // ELIMINADO el handler de Throwable para que Laravel maneje los 500 automáticamente
 
     })
     ->create();
-
     
