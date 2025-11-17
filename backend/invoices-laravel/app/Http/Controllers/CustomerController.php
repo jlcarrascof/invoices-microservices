@@ -33,6 +33,14 @@ class CustomerController extends Controller
     // Show a specific customer by ID
     public function show($id): JsonResponse
     {
+        /*
+        try {
+            $customer = Customer::findOrFail($id);
+            return response()->json($customer);
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['error' => 'Customer not found'], 404);
+        }
+        */    
         $customer = Customer::findOrFail($id);
         return response()->json([
             'status' => 'success',
