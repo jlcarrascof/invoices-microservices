@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
 
-        // 404 - Model Not Found (captura ambas excepciones)
+        // 404 - Model Not Found (captures both exceptions)
         $exceptions->renderable(function (ModelNotFoundException $e, $request) {
             return response()->json([
                 'status' => 'error',
@@ -27,7 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ], 404);
         });
 
-        // 404 - NotFoundHttpException (cuando Laravel convierte ModelNotFoundException)
+        // 404 - NotFoundHttpException (When Laravel converts ModelNotFoundException)
         $exceptions->renderable(function (NotFoundHttpException $e, $request) {
             return response()->json([
                 'status' => 'error',
