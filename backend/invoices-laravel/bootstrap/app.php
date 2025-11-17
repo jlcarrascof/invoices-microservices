@@ -1,6 +1,5 @@
 <?php
 
-use Throwable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Foundation\Application;
@@ -18,25 +17,31 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // Handle Model Not Found (404) - REGISTRAR PRIMERO
+        $exceptions->render(function (Throwable $e, $request) {
+            if ($e instanceof ModelNotFoundException) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Resource not found'
+                ], 404);
+            }
+            return null; // Dejar que Laravel maneje otros casos
+        });
+
         // Handle Validation Exceptions (422)
         $exceptions->render(function (Throwable $e, $request) {
-            if ($e instanceof \Illuminate\Validation\ValidationException) {
+            if ($e instanceof ValidationException) {
                 return response()->json([
                     'status' => 'error',
                     'message' => 'Validation failed',
                     'errors' => $e->errors(),
                 ], 422);
             }
+            return null;
+        });
 
-            // Handle Model Not Found (404)
-            if ($e instanceof \Illuminate\Database\Eloquent\ModelNotFoundException) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Resource not found'
-                ], 404);
-            }
-
-            // Handle Other Exceptions (500)
+        // Handle Other Exceptions (500)
+        $exceptions->render(function (Throwable $e, $request) {
             if ($request->expectsJson()) {
                 return response()->json([
                     'status' => 'error',
@@ -44,6 +49,6 @@ return Application::configure(basePath: dirname(__DIR__))
                     'error' => app('env') === 'local' ? $e->getMessage() : 'An error occurred',
                 ], 500);
             }
+            return null;
         });
     })->create();
-
