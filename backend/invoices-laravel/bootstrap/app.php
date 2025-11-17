@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,8 +19,16 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
 
-        // 404 - Model Not Found
+        // 404 - Model Not Found (captura ambas excepciones)
         $exceptions->renderable(function (ModelNotFoundException $e, $request) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Resource not found'
+            ], 404);
+        });
+
+        // 404 - NotFoundHttpException (cuando Laravel convierte ModelNotFoundException)
+        $exceptions->renderable(function (NotFoundHttpException $e, $request) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Resource not found'
@@ -35,8 +44,5 @@ return Application::configure(basePath: dirname(__DIR__))
             ], 422);
         });
 
-        // ELIMINADO el handler de Throwable para que Laravel maneje los 500 automáticamente
-
     })
-    ->create();
-    
+    ->create();    
