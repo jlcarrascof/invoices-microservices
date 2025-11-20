@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 class StoreInvoiceRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Determinar si el usuario está autorizado a hacer este request
      */
     public function authorize(): bool
     {
@@ -16,70 +16,84 @@ class StoreInvoiceRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Reglas de validación
+     * 
+     * Nota importante:
+     * - invoice_number NO es requerido (se auto-genera)
+     * - status NO es requerido (siempre es 0 - activa)
      */
     public function rules(): array
     {
         return [
-            'customer_id' => 'required|exists:customers,id',
-            'invoice_number' => ['required', 'string', Rule::unique('invoices', 'invoice_number')->whereNull('deleted_at'), 'regex:/^INV-\d{4}-\d{6}$/'],
-            'issue_date' => 'required|date|date_format:Y-m-d',
-            'due_date' => 'nullable|date|date_format:Y-m-d|after_or_equal:issue_date',
-            'tax_rate' => 'required|numeric|min:0|max:100',
-            'currency' => 'required|string|size:3|uppercase',
-            'status' => 'nullable|in:draft,sent,paid,cancelled',
-            'notes' => 'nullable|string|max:1000',
-            'items' => 'nullable|array|min:1',
-            'items.*.description' => 'required|string|max:255|min:3',
-            'items.*.quantity' => 'required|integer|min:1',
-            'items.*.unit_price' => 'required|numeric|min:0.01',
+            // ========== CLIENTE ==========
+            'customer_id' => [
+                'required',
+                'integer',
+                Rule::exists('customers', 'id'),
+            ],
+
+            // ========== FECHAS ==========
+            'issue_date' => ['required', 'date'],
+            'due_date' => ['required', 'date', 'after_or_equal:issue_date'],
+
+            // ========== MONEDA Y IMPUESTO ==========
+            'currency' => [
+                'required',
+                'string',
+                'size:3',
+                Rule::in(['USD', 'EUR', 'COP', 'MXN', 'ARS']),
+            ],
+            'tax_rate' => ['required', 'numeric', 'min:0', 'max:100'],
+
+            // ========== NOTAS (OPCIONAL) ==========
+            'notes' => ['nullable', 'string', 'max:500'],
+
+            // ========== ITEMS ==========
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.description' => ['required', 'string', 'max:255'],
+            'items.*.quantity' => ['required', 'integer', 'min:1'],
+            'items.*.unit_price' => ['required', 'numeric', 'min:0.01'],
         ];
     }
 
     /**
-     * Get custom error messages for validation rules.
+     * Mensajes personalizados
      */
     public function messages(): array
     {
         return [
-            'customer_id.required' => 'The customer is required',
+            'customer_id.required' => 'Customer ID is required',
             'customer_id.exists' => 'The selected customer does not exist',
-            'invoice_number.required' => 'The invoice number is required',
-            'invoice_number.unique' => 'This invoice number already exists',
-            'invoice_number.regex' => 'The number must have the format INV-YYYY-XXXXXX (e.g., INV-2025-000001)',
-            'issue_date.required' => 'The issue date is required',
-            'issue_date.date_format' => 'The date must be in the format YYYY-MM-DD',
-            'due_date.after_or_equal' => 'The due date cannot be earlier than the issue date',
-            'tax_rate.required' => 'The tax rate is required',
-            'tax_rate.max' => 'The tax rate cannot exceed 100%',
-            'currency.required' => 'The currency is required',
-            'currency.size' => 'The currency must be a 3-character ISO code (e.g., COP, USD, EUR)',
-            'items.min' => 'The invoice must have at least one item',
-            'items.*.description.required' => 'The description of each item is required',
-            'items.*.quantity.required' => 'The quantity of each item is required',
-            'items.*.quantity.min' => 'The quantity must be greater than 0',
-            'items.*.unit_price.required' => 'The unit price of each item is required',
-            'items.*.unit_price.min' => 'The unit price must be greater than 0',
+
+            'issue_date.required' => 'Issue date is required',
+            'issue_date.date' => 'Issue date must be a valid date',
+
+            'due_date.required' => 'Due date is required',
+            'due_date.date' => 'Due date must be a valid date',
+            'due_date.after_or_equal' => 'Due date must be after or equal to issue date',
+
+            'currency.required' => 'Currency is required',
+            'currency.in' => 'Currency must be one of: USD, EUR, COP, MXN, ARS',
+
+            'tax_rate.required' => 'Tax rate is required',
+            'tax_rate.numeric' => 'Tax rate must be a number',
+            'tax_rate.min' => 'Tax rate cannot be less than 0',
+            'tax_rate.max' => 'Tax rate cannot be greater than 100',
+
+            'items.required' => 'At least one item is required',
+            'items.array' => 'Items must be an array',
+            'items.min' => 'At least one item is required',
+
+            'items.*.description.required' => 'Item description is required',
+            'items.*.description.max' => 'Item description cannot exceed 255 characters',
+
+            'items.*.quantity.required' => 'Item quantity is required',
+            'items.*.quantity.integer' => 'Item quantity must be an integer',
+            'items.*.quantity.min' => 'Item quantity must be at least 1',
+
+            'items.*.unit_price.required' => 'Item unit price is required',
+            'items.*.unit_price.numeric' => 'Item unit price must be a number',
+            'items.*.unit_price.min' => 'Item unit price must be at least 0.01',
         ];
-    }
-
-    /**
-     * Prepare the data for validation.
-     */
-    protected function prepareForValidation(): void
-    {
-        // Convert currency to uppercase
-        if ($this->has('currency')) {
-            $this->merge([
-                'currency' => strtoupper($this->currency),
-            ]);
-        }
-
-        // Set default tax rate (Colombian VAT = 19%)
-        if (!$this->has('tax_rate')) {
-            $this->merge([
-                'tax_rate' => 19,
-            ]);
-        }
     }
 }
