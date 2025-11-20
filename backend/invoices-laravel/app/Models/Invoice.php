@@ -4,11 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Invoice extends Model
 {
-    use HasFactory, SoftDeletes;
+    use SoftDeletes;
 
     protected $fillable = [
         'customer_id',
@@ -19,90 +18,219 @@ class Invoice extends Model
         'subtotal',
         'tax_amount',
         'total_amount',
-        'notes',
         'currency',
         'tax_rate',
+        'notes',
     ];
 
     protected $casts = [
         'issue_date' => 'datetime',
         'due_date' => 'datetime',
+        'status' => 'integer',
         'subtotal' => 'decimal:2',
         'tax_amount' => 'decimal:2',
         'total_amount' => 'decimal:2',
         'tax_rate' => 'decimal:2',
     ];
 
-    // Relationship: An invoice belongs to a customer
+    // ================== RELACIONES ==================
+
+    /**
+     * Relación con Customer (Muchos a Uno)
+     * Una factura pertenece a un cliente
+     */
     public function customer()
     {
         return $this->belongsTo(Customer::class);
     }
 
-    // Relationship: An invoice has many items
+    /**
+     * Relación con InvoiceItem (Uno a Muchos)
+     * Una factura tiene muchos items
+     */
     public function items()
     {
         return $this->hasMany(InvoiceItem::class);
     }
 
-    // Calculate totals automatically
+    // ================== MUTADORES / ACCESSORS ==================
+
+    /**
+     * MUTADOR: Cuando se asigna invoice_number
+     * Valida que siga formato FAC-0000001
+     */
+    public function setInvoiceNumberAttribute($value)
+    {
+        // Validar formato: FAC-0000001, OT-0000001, etc
+        if (!preg_match('/^[A-Z]{2,4}-\d{7}$/', $value)) {
+            throw new \Exception(
+                "Invoice number must match format (e.g., FAC-0000001). Got: {$value}"
+            );
+        }
+
+        $this->attributes['invoice_number'] = $value;
+    }
+
+    /**
+     * MUTADOR: Cuando se asigna status
+     * Valida que sea 0 (activa) o 1 (anulada)
+     */
+    public function setStatusAttribute($value)
+    {
+        if ($value !== 0 && $value !== 1) {
+            throw new \Exception(
+                "Invoice status must be 0 (active) or 1 (cancelled). Got: {$value}"
+            );
+        }
+
+        $this->attributes['status'] = $value;
+    }
+
+    // ================== MÉTODOS DE ESTADO ==================
+
+    /**
+     * Verificar si la factura está ACTIVA
+     * 
+     * @return bool
+     */
+    public function isActive()
+    {
+        return $this->status === 0;
+    }
+
+    /**
+     * Verificar si la factura está ANULADA
+     * 
+     * @return bool
+     */
+    public function isCancelled()
+    {
+        return $this->status === 1;
+    }
+
+    /**
+     * ANULAR factura
+     * Cambiar status de 0 (activa) a 1 (anulada)
+     * 
+     * Una vez creada, solo se puede anular
+     * NO se puede editar
+     * 
+     * @throws \Exception Si ya está anulada
+     * @return bool
+     */
+    public function cancel()
+    {
+        // Validación: Solo se puede anular si está activa
+        if ($this->isCancelled()) {
+            throw new \Exception(
+                "Invoice {$this->invoice_number} is already cancelled"
+            );
+        }
+
+        // Cambiar status a 1 (anulada)
+        $this->status = 1;
+        $this->save();
+
+        return true;
+    }
+
+    /**
+     * CALCULAR TOTALES automáticamente
+     * Se ejecuta ANTES de guardar en BD
+     * 
+     * Suma todos los items y calcula:
+     * - Subtotal (suma de líneas)
+     * - Tax amount (subtotal * tax_rate / 100)
+     * - Total amount (subtotal + tax)
+     * 
+     * @return void
+     */
     public function calculateTotals()
     {
-        $this->subtotal = $this->items()->sum('line_total');
-        $this->tax_amount = round(($this->subtotal * $this->tax_rate) / 100, 2);
-        $this->total_amount = $this->subtotal + $this->tax_amount;
-        return $this;
+        // Sumar los totales de todos los items
+        $subtotal = $this->items()->sum('line_total');
+
+        // Calcular impuesto
+        $taxRate = $this->tax_rate ?? 0;
+        $taxAmount = ($subtotal * $taxRate) / 100;
+
+        // Asignar valores
+        $this->subtotal = $subtotal;
+        $this->tax_amount = $taxAmount;
+        $this->total_amount = $subtotal + $taxAmount;
     }
 
     /**
-     * Mark the invoice as paid.
-     *
+     * VERIFICAR si la factura puede ser EDITADA
+     * En este modelo: NUNCA se puede editar después de crear
+     * 
      * @return bool
      */
-    public function markAsPaid(): bool
+    public function isEditable()
     {
-        if ($this->status === 'paid') {
-            throw new \Exception('This invoice is already marked as paid');
-        }
-
-        if ($this->status === 'cancelled') {
-            throw new \Exception('Cannot mark a cancelled invoice as paid');
-        }
-
-        return $this->update(['status' => 'paid']);
+        // Las facturas NO son editables (solo creables y anulables)
+        return false;
     }
 
     /**
-     * Cancel the invoice (anulate, not delete).
-     *
-     * @return bool
+     * PREVENIR ACTUALIZACIÓN después de crear
+     * 
+     * Si intentan hacer UPDATE, lanza excepción
+     * 
+     * @throws \Exception
      */
-    public function cancel(): bool
+    public function update(array $attributes = [], array $options = [])
     {
-        if (!in_array($this->status, ['draft', 'sent'])) {
-            throw new \Exception('Only invoices in draft or sent status can be cancelled');
-        }
-
-        return $this->update(['status' => 'cancelled']);
+        throw new \Exception(
+            "Invoices cannot be edited after creation. " .
+            "If you need to correct data, cancel this invoice and create a new one."
+        );
     }
 
     /**
-     * Check if invoice can be edited.
-     *
-     * @return bool
+     * PREVENIR BORRADO
+     * 
+     * Las facturas NUNCA se borran (auditoría)
+     * 
+     * @throws \Exception
      */
-    public function canBeEdited(): bool
+    public function delete()
     {
-        return in_array($this->status, ['draft']);
+        throw new \Exception(
+            "Invoices cannot be deleted. " .
+            "To remove an invoice, use cancel() method instead."
+        );
+    }
+
+    // ================== SCOPES (Consultas comunes) ==================
+
+    /**
+     * SCOPE: Obtener solo facturas ACTIVAS
+     * 
+     * Uso: Invoice::active()->get()
+     */
+    public function scopeActive($query)
+    {
+        return $query->where('status', 0);
     }
 
     /**
-     * Check if invoice can be cancelled.
-     *
-     * @return bool
+     * SCOPE: Obtener solo facturas ANULADAS
+     * 
+     * Uso: Invoice::cancelled()->get()
      */
-    public function canBeCancelled(): bool
+    public function scopeCancelled($query)
     {
-        return in_array($this->status, ['draft', 'sent']);
+        return $query->where('status', 1);
+    }
+
+    /**
+     * SCOPE: Obtener por prefijo de número
+     * 
+     * Uso: Invoice::byPrefix('FAC')->get()
+     */
+    public function scopeByPrefix($query, $prefix)
+    {
+        return $query->where('invoice_number', 'LIKE', $prefix . '-%');
     }
 }
