@@ -80,6 +80,9 @@ Route::prefix('/invoices')->group(function () {
     // Única operación permitida después de crear
     Route::post('/{invoice}/cancel', [InvoiceController::class, 'cancel'])->name('invoices.cancel');
 
+    // ← AGREGA ESTA LÍNEA AQUÍ
+    Route::get('/audit/{invoiceId}', [InvoiceController::class, 'getAuditTrail'])->name('invoices.audit');
+
     // ============ REPORTES Y CONSULTAS ============
 
     // GET /api/invoices/active
