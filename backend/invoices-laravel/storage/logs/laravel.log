@@ -524,3 +524,7 @@
 #12 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
 #13 {main}
 "} 
+[2025-11-24 21:24:43] local.WARNING: Payment gateway URL not configured  
+[2025-11-24 21:24:43] local.WARNING: Telegram credentials not configured  
+[2025-11-24 21:24:43] local.WARNING: Payment gateway URL not configured  
+[2025-11-24 21:24:43] local.WARNING: Telegram credentials not configured  
