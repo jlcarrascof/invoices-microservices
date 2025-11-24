@@ -490,3 +490,37 @@
 #56 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
 #57 {main}
 "} 
+[2025-11-24 17:51:34] local.ERROR: There are no commands defined in the "providers" namespace. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"providers\" namespace. at /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php:674)
+[stacktrace]
+#0 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/ApplicationDescription.php(84): Symfony\\Component\\Console\\Application->findNamespace()
+#1 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/ApplicationDescription.php(61): Symfony\\Component\\Console\\Descriptor\\ApplicationDescription->inspectApplication()
+#2 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/TextDescriptor.php(185): Symfony\\Component\\Console\\Descriptor\\ApplicationDescription->getCommands()
+#3 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/Descriptor.php(40): Symfony\\Component\\Console\\Descriptor\\TextDescriptor->describeApplication()
+#4 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Helper/DescriptorHelper.php(67): Symfony\\Component\\Console\\Descriptor\\Descriptor->describe()
+#5 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Command/ListCommand.php(63): Symfony\\Component\\Console\\Helper\\DescriptorHelper->describe()
+#6 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Command/Command.php(318): Symfony\\Component\\Console\\Command\\ListCommand->execute()
+#7 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(1073): Symfony\\Component\\Console\\Command\\Command->run()
+#8 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#9 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#10 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#11 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#12 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
+#13 {main}
+"} 
+[2025-11-24 17:51:46] local.ERROR: There are no commands defined in the "providers" namespace. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"providers\" namespace. at /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php:674)
+[stacktrace]
+#0 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/ApplicationDescription.php(84): Symfony\\Component\\Console\\Application->findNamespace()
+#1 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/ApplicationDescription.php(61): Symfony\\Component\\Console\\Descriptor\\ApplicationDescription->inspectApplication()
+#2 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/TextDescriptor.php(185): Symfony\\Component\\Console\\Descriptor\\ApplicationDescription->getCommands()
+#3 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Descriptor/Descriptor.php(40): Symfony\\Component\\Console\\Descriptor\\TextDescriptor->describeApplication()
+#4 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Helper/DescriptorHelper.php(67): Symfony\\Component\\Console\\Descriptor\\Descriptor->describe()
+#5 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Command/ListCommand.php(63): Symfony\\Component\\Console\\Helper\\DescriptorHelper->describe()
+#6 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Command/Command.php(318): Symfony\\Component\\Console\\Command\\ListCommand->execute()
+#7 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(1073): Symfony\\Component\\Console\\Command\\Command->run()
+#8 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#9 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#10 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#11 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#12 /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
+#13 {main}
+"} 
