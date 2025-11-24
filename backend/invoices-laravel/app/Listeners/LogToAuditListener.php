@@ -3,24 +3,21 @@
 namespace App\Listeners;
 
 use App\Events\InvoiceCreated;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
+use App\Events\InvoiceCancelled;
+use App\Models\AuditLog;
 
 class LogToAuditListener
 {
-    /**
-     * Create the event listener.
-     */
-    public function __construct()
+    public function handle(InvoiceCreated|InvoiceCancelled $event): void
     {
-        //
-    }
+        $action = $event instanceof InvoiceCreated ? 'created' : 'cancelled';
 
-    /**
-     * Handle the event.
-     */
-    public function handle(InvoiceCreated $event): void
-    {
-        //
+        AuditLog::create([
+            'entity_type' => 'Invoice',
+            'entity_id' => $event->invoice->id,
+            'action' => $action,
+            'data' => $event->invoice->toArray(),
+            'ip_address' => request()->ip(),
+        ]);
     }
 }
