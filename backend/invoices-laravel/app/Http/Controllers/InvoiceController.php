@@ -105,6 +105,7 @@ class InvoiceController extends Controller
             // =========== PASO 4: Calcular totales ===========
             $invoice->calculateTotals();
             $invoice->save();
+            InvoiceCreated::dispatch($invoice);
 
             // =========== PASO 5: Cargar relaciones y retornar ===========
             $invoice->load(['customer', 'items']);
