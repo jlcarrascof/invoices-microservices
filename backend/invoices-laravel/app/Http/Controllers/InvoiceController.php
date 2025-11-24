@@ -244,4 +244,42 @@ class InvoiceController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * GET /api/invoices/audit/{invoiceId}
+     * Obtener historial de auditoría completo de una factura
+     */
+    public function getAuditTrail($invoiceId)
+    {
+        try {
+            $auditLogs = \App\Models\AuditLog::where('entity_type', 'Invoice')
+                ->where('entity_id', $invoiceId)
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+            if ($auditLogs->isEmpty()) {
+                return response()->json([
+                    'status' => 'success',
+                    'invoice_id' => $invoiceId,
+                    'message' => 'No audit logs found for this invoice',
+                    'data' => [],
+                    'count' => 0,
+                ], 200);
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'invoice_id' => $invoiceId,
+                'data' => $auditLogs,
+                'count' => $auditLogs->count(),
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
 }
