@@ -151,6 +151,9 @@ class InvoiceController extends Controller
             // Anular factura
             $invoice->cancel();
 
+            // ← ¡¡¡AQUÍ DISPARAMOS EL EVENTO!!!
+            InvoiceCancelled::dispatch($invoice);            
+
             // Recargar relaciones
             $invoice->load(['customer', 'items']);
 
