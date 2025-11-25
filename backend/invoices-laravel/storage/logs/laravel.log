@@ -551,3 +551,6 @@
 [stacktrace]
 #0 {main}
 "} 
+[2025-11-25 01:51:40] local.WARNING: Payment gateway URL not configured  
+[2025-11-25 01:51:40] local.WARNING: Payment gateway URL not configured  
+[2025-11-25 01:51:40] local.WARNING: Telegram credentials not configured  
