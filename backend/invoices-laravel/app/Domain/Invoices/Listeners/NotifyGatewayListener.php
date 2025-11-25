@@ -2,7 +2,7 @@
 
 namespace App\Domain\Invoices\Listeners;
 
-use App\Events\InvoiceCreated;
+use App\Domain\Invoices\InvoiceCreated;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 

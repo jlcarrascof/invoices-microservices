@@ -2,8 +2,8 @@
 
 namespace App\Domain\Invoices\Listeners;
 
-use App\Events\InvoiceCreated;
-use App\Events\InvoiceCancelled;
+use App\Domain\Invoices\Events\InvoiceCreated;
+use App\Domain\Invoices\Events\InvoiceCancelled;
 use App\Models\AuditLog;
 
 class LogToAuditListener
