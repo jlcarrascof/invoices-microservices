@@ -521,8 +521,11 @@ class ComposerStaticInit626b9e7ddd47fb7eff9aaa53cce0c9ad
     );
 
     public static $classMap = array (
-        'App\\Events\\InvoiceCancelled' => __DIR__ . '/../..' . '/app/Events/InvoiceCancelled.php',
-        'App\\Events\\InvoiceCreated' => __DIR__ . '/../..' . '/app/Events/InvoiceCreated.php',
+        'App\\Domain\\Invoices\\Events\\InvoiceCancelled' => __DIR__ . '/../..' . '/app/Domain/Invoices/Events/InvoiceCancelled.php',
+        'App\\Domain\\Invoices\\Events\\InvoiceCreated' => __DIR__ . '/../..' . '/app/Domain/Invoices/Events/InvoiceCreated.php',
+        'App\\Domain\\Invoices\\Listeners\\LogToAuditListener' => __DIR__ . '/../..' . '/app/Domain/Invoices/Listeners/LogToAuditListener.php',
+        'App\\Domain\\Invoices\\Listeners\\NotifyGatewayListener' => __DIR__ . '/../..' . '/app/Domain/Invoices/Listeners/NotifyGatewayListener.php',
+        'App\\Domain\\Invoices\\Listeners\\NotifyTelegramListener' => __DIR__ . '/../..' . '/app/Domain/Invoices/Listeners/NotifyTelegramListener.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\CustomerController' => __DIR__ . '/../..' . '/app/Http/Controllers/CustomerController.php',
         'App\\Http\\Controllers\\InvoiceController' => __DIR__ . '/../..' . '/app/Http/Controllers/InvoiceController.php',
@@ -532,9 +535,6 @@ class ComposerStaticInit626b9e7ddd47fb7eff9aaa53cce0c9ad
         'App\\Http\\Requests\\StoreInvoiceRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreInvoiceRequest.php',
         'App\\Http\\Requests\\UpdateCustomerRequest' => __DIR__ . '/../..' . '/app/Http/Requests/UpdateCustomerRequest.php',
         'App\\Http\\Requests\\UpdateInvoiceItemRequest' => __DIR__ . '/../..' . '/app/Http/Requests/UpdateInvoiceItemRequest.php',
-        'App\\Listeners\\LogToAuditListener' => __DIR__ . '/../..' . '/app/Listeners/LogToAuditListener.php',
-        'App\\Listeners\\NotifyGatewayListener' => __DIR__ . '/../..' . '/app/Listeners/NotifyGatewayListener.php',
-        'App\\Listeners\\NotifyTelegramListener' => __DIR__ . '/../..' . '/app/Listeners/NotifyTelegramListener.php',
         'App\\Models\\AuditLog' => __DIR__ . '/../..' . '/app/Models/AuditLog.php',
         'App\\Models\\Customer' => __DIR__ . '/../..' . '/app/Models/Customer.php',
         'App\\Models\\Invoice' => __DIR__ . '/../..' . '/app/Models/Invoice.php',

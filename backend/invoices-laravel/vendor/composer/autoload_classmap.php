@@ -6,8 +6,11 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'App\\Events\\InvoiceCancelled' => $baseDir . '/app/Events/InvoiceCancelled.php',
-    'App\\Events\\InvoiceCreated' => $baseDir . '/app/Events/InvoiceCreated.php',
+    'App\\Domain\\Invoices\\Events\\InvoiceCancelled' => $baseDir . '/app/Domain/Invoices/Events/InvoiceCancelled.php',
+    'App\\Domain\\Invoices\\Events\\InvoiceCreated' => $baseDir . '/app/Domain/Invoices/Events/InvoiceCreated.php',
+    'App\\Domain\\Invoices\\Listeners\\LogToAuditListener' => $baseDir . '/app/Domain/Invoices/Listeners/LogToAuditListener.php',
+    'App\\Domain\\Invoices\\Listeners\\NotifyGatewayListener' => $baseDir . '/app/Domain/Invoices/Listeners/NotifyGatewayListener.php',
+    'App\\Domain\\Invoices\\Listeners\\NotifyTelegramListener' => $baseDir . '/app/Domain/Invoices/Listeners/NotifyTelegramListener.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
     'App\\Http\\Controllers\\CustomerController' => $baseDir . '/app/Http/Controllers/CustomerController.php',
     'App\\Http\\Controllers\\InvoiceController' => $baseDir . '/app/Http/Controllers/InvoiceController.php',
@@ -17,9 +20,6 @@ return array(
     'App\\Http\\Requests\\StoreInvoiceRequest' => $baseDir . '/app/Http/Requests/StoreInvoiceRequest.php',
     'App\\Http\\Requests\\UpdateCustomerRequest' => $baseDir . '/app/Http/Requests/UpdateCustomerRequest.php',
     'App\\Http\\Requests\\UpdateInvoiceItemRequest' => $baseDir . '/app/Http/Requests/UpdateInvoiceItemRequest.php',
-    'App\\Listeners\\LogToAuditListener' => $baseDir . '/app/Listeners/LogToAuditListener.php',
-    'App\\Listeners\\NotifyGatewayListener' => $baseDir . '/app/Listeners/NotifyGatewayListener.php',
-    'App\\Listeners\\NotifyTelegramListener' => $baseDir . '/app/Listeners/NotifyTelegramListener.php',
     'App\\Models\\AuditLog' => $baseDir . '/app/Models/AuditLog.php',
     'App\\Models\\Customer' => $baseDir . '/app/Models/Customer.php',
     'App\\Models\\Invoice' => $baseDir . '/app/Models/Invoice.php',
