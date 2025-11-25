@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Events;
+namespace App\Domain\Invoices\Events;
 
 use App\Models\Invoice;
 use Illuminate\Foundation\Events\Dispatchable;
