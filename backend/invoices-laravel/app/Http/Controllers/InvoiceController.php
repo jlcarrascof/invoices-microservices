@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\InvoiceCreated;      
-use App\Events\InvoiceCancelled;    
+use App\Domain\Invoices\Events\InvoiceCreated;      
+use App\Domain\Invoices\Events\InvoiceCancelled;    
 use App\Models\Invoice;
 use App\Models\InvoiceCounter;
 use App\Models\InvoiceItem;
