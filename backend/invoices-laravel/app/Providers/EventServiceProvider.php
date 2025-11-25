@@ -14,9 +14,8 @@ class EventServiceProvider extends ServiceProvider
     /**
      * Disable automatic listener discovery.
      */
-    
     protected static $shouldDiscoverEvents = false;
-    
+
     /**
      * The event listener mappings for the application.
      *
@@ -24,14 +23,14 @@ class EventServiceProvider extends ServiceProvider
      */
     protected $listen = [
         InvoiceCreated::class => [
-            LogToAuditListener::class,
-            NotifyGatewayListener::class,
-            NotifyTelegramListener::class,
+            LogToAuditListener::class . '@handle',
+            NotifyGatewayListener::class . '@handle',
+            NotifyTelegramListener::class . '@handle',
         ],
 
         InvoiceCancelled::class => [
-            LogToAuditListener::class,
-            NotifyTelegramListener::class,
+            LogToAuditListener::class . '@handle',
+            NotifyTelegramListener::class . '@handle',
         ],
     ];
 
