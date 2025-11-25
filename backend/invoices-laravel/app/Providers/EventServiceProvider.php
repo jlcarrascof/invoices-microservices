@@ -14,8 +14,9 @@ class EventServiceProvider extends ServiceProvider
     /**
      * Disable automatic listener discovery.
      */
-    protected $shouldDiscoverEvents = false;
-
+    
+    protected static $shouldDiscoverEvents = false;
+    
     /**
      * The event listener mappings for the application.
      *

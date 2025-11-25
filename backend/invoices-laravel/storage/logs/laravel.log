@@ -543,3 +543,11 @@
 [2025-11-25 01:31:12] local.WARNING: Payment gateway URL not configured  
 [2025-11-25 01:31:12] local.WARNING: Payment gateway URL not configured  
 [2025-11-25 01:31:12] local.WARNING: Telegram credentials not configured  
+[2025-11-25 01:47:03] local.ERROR: Cannot redeclare static Illuminate\Foundation\Support\Providers\EventServiceProvider::$shouldDiscoverEvents as non static App\Providers\EventServiceProvider::$shouldDiscoverEvents {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot redeclare static Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider::$shouldDiscoverEvents as non static App\\Providers\\EventServiceProvider::$shouldDiscoverEvents at /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/app/Providers/EventServiceProvider.php:12)
+[stacktrace]
+#0 {main}
+"} 
+[2025-11-25 01:47:12] local.ERROR: Cannot redeclare static Illuminate\Foundation\Support\Providers\EventServiceProvider::$shouldDiscoverEvents as non static App\Providers\EventServiceProvider::$shouldDiscoverEvents {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot redeclare static Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider::$shouldDiscoverEvents as non static App\\Providers\\EventServiceProvider::$shouldDiscoverEvents at /home/jjmartinezf/invoices-microservices/backend/invoices-laravel/app/Providers/EventServiceProvider.php:12)
+[stacktrace]
+#0 {main}
+"} 
