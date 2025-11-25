@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Listeners;
+namespace App\Domain\Invoices\Listeners;
 
 use App\Events\InvoiceCreated;
 use Illuminate\Support\Facades\Http;
