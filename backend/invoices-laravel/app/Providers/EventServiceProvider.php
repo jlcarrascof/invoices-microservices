@@ -26,12 +26,12 @@ class EventServiceProvider extends ServiceProvider
         InvoiceCreated::class => [
             LogToAuditListener::class,
             NotifyGatewayListener::class,
-            // NotifyTelegramListener::class,
+            NotifyTelegramListener::class,
         ],
 
         InvoiceCancelled::class => [
             LogToAuditListener::class,
-            // NotifyTelegramListener::class,
+            NotifyTelegramListener::class,
         ],
     ];
 
